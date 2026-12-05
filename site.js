@@ -153,7 +153,7 @@
 (function () {
   try {
     if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    var sel = '.sec-head,.swap,.ch,.shot,.ad-card,.ad-cta,.kw-list li,.pricing .wrap > *,.faq details,.how .step,.trust .grid > div,.band-navy .wrap > *';
+    var sel = '.sec-head,.bt,.tour-box,.cmp-scroll,.swap,.ch,.shot,.ad-card,.ad-cta,.kw-list li,.pricing .wrap > *,.faq details,.how .step,.trust .grid > div,.band-navy .wrap > *';
     var els = Array.prototype.slice.call(document.querySelectorAll(sel));
     if (!els.length) return;
     document.documentElement.classList.add('rv-on');
@@ -166,5 +166,39 @@
       el.style.setProperty('--rvd', Math.min(sib, 5) * 90 + 'ms');
       io.observe(el);
     });
+  } catch (e) {}
+})();
+
+/* Feature tour: tabs with arrow keys, and a gentle auto-advance that stops the moment the visitor touches it. */
+(function () {
+  try {
+    var box = document.getElementById('tour'); if (!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('.tt')), panels = [].slice.call(box.querySelectorAll('.tp')), bar = box.querySelector('.tour-bar');
+    var cur = 0, timer = null, stopped = false, seen = false, DUR = 7000;
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i, byUser) {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) { var on = k === cur; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p, k) { var on = k === cur; p.hidden = !on; p.classList.toggle('on', on); });
+      var strip = tabs[cur].parentNode; if (strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: tabs[cur].offsetLeft - 16, behavior: calm ? 'auto' : 'smooth' });
+      if (byUser) stop(); else run();
+    }
+    function run() {
+      clearTimeout(timer); if (!bar || stopped || calm || !seen) return;
+      bar.classList.remove('run'); void bar.offsetWidth; bar.style.setProperty('--tdur', DUR + 'ms'); bar.classList.add('run');
+      timer = setTimeout(function () { show(cur + 1, false); }, DUR);
+    }
+    function stop() { stopped = true; clearTimeout(timer); if (bar) bar.classList.remove('run'); }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k, true); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? cur + 1 : e.key === 'ArrowLeft' ? cur - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (n === null) return; e.preventDefault(); show(n, true); tabs[(n + tabs.length) % tabs.length].focus();
+      });
+    });
+    ['pointerdown', 'touchstart', 'focusin'].forEach(function (ev) { box.addEventListener(ev, stop, { passive: true }); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen && !stopped) run(); else clearTimeout(timer); }); }, { threshold: 0.35 }).observe(box);
+    }
   } catch (e) {}
 })();
