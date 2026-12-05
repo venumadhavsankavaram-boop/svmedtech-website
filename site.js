@@ -148,3 +148,23 @@
     });
   });
 })();
+
+/* Gentle scroll-in: headings, cards and rows fade up as they come into view. Without JS, or with reduced motion, everything just shows. */
+(function () {
+  try {
+    if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var sel = '.sec-head,.swap,.ch,.shot,.ad-card,.ad-cta,.kw-list li,.pricing .wrap > *,.faq details,.how .step,.trust .grid > div,.band-navy .wrap > *';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (!els.length) return;
+    document.documentElement.classList.add('rv-on');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(function (el) {
+      el.classList.add('rv');
+      var sib = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+      el.style.setProperty('--rvd', Math.min(sib, 5) * 90 + 'ms');
+      io.observe(el);
+    });
+  } catch (e) {}
+})();

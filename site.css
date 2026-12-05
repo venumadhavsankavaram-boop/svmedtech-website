@@ -407,3 +407,31 @@ a.copy{display:inline-block;text-decoration:none}
 
 .pr-grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.pr-grid3{grid-template-columns:minmax(0,1fr);max-width:460px;margin-left:auto;margin-right:auto}}
+
+/* Add-ons showcase + gentle scroll-in motion. Motion only runs when JS has marked the page (html.rv-on) and the visitor has not asked for reduced motion. */
+.addons{padding-top:8px}
+.ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ad-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 24px 22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.ad-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--navy),var(--cta))}
+.ad-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(20,24,43,.14);border-color:var(--cta)}
+.ad-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:var(--navy-ink);margin-bottom:14px;transition:transform .35s ease}
+.ad-ic svg{width:25px;height:25px}
+.ad-card:hover .ad-ic{transform:rotate(-6deg) scale(1.06)}
+.ad-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.ad-card h3{font-size:22px;margin-bottom:6px}
+.ad-line{font-weight:600;color:var(--ink);margin-bottom:12px}
+.ad-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ad-card li{position:relative;padding-left:22px;color:var(--muted);font-size:15px}
+.ad-card li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--cta);border-bottom:2px solid var(--cta);transform:rotate(-45deg)}
+.ad-cta{margin-top:26px;text-align:center}
+.ad-cta p{color:var(--muted);margin-bottom:14px}
+.ad-cta .actions{justify-content:center}
+@media (max-width:700px){.ad-grid{grid-template-columns:minmax(0,1fr)}.ad-card{padding:20px 18px}}
+html.rv-on .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rvd,0ms)}
+html.rv-on .rv.in{opacity:1;transform:none}
+html.rv-on .ad-card.rv.in:hover{transform:translateY(-4px)}
+.btn{transition:transform .2s ease,filter .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){html.rv-on .rv{opacity:1;transform:none;transition:none}.ad-card,.ad-ic,.btn{transition:none}.ad-card:hover,.ad-card:hover .ad-ic,.btn:hover{transform:none}}
+.ad-cta .actions{display:flex;flex-wrap:wrap;gap:12px}
