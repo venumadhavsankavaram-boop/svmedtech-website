@@ -508,3 +508,5 @@ html.rv-on .ad-card.rv.in:hover{transform:translateY(-4px)}
 .cmp tbody tr:hover th,.cmp tbody tr:hover td:nth-child(2){background:rgba(20,24,43,.03)}
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
 @media (prefers-reduced-motion:reduce){.bt,.tt{transition:none}.bt:hover,.tt:hover{transform:none}.bt:hover::after{transform:none}.tp.on{animation:none}.tour-bar{display:none}}
+
+.ad-film{max-width:860px;margin:28px auto 0}
