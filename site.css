@@ -510,3 +510,22 @@ html.rv-on .ad-card.rv.in:hover{transform:translateY(-4px)}
 @media (prefers-reduced-motion:reduce){.bt,.tt{transition:none}.bt:hover,.tt:hover{transform:none}.bt:hover::after{transform:none}.tp.on{animation:none}.tour-bar{display:none}}
 
 .ad-film{max-width:860px;margin:28px auto 0}
+
+/* Watch it work: one featured player and a playlist */
+.reel{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% -10%,rgba(232,145,45,.22),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(80,96,200,.30),transparent 60%),#0E1233;color:#fff}
+.reel .sec-head h2{color:#fff}.reel .sec-head p{color:#C9CDE6}
+.reel-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:8px}
+.reel-stage{min-width:0}
+.reel-player{border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.reel-cap{padding:18px 4px 0}.reel-cap h3{font:700 26px var(--display);color:var(--gold);margin:0 0 6px}.reel-cap p{color:#C9CDE6;font-size:16px;max-width:60ch;margin:0}
+.reel-list{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:10px;max-height:520px;overflow:auto}
+.reel-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:8px;color:#fff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.reel-item:hover{background:rgba(255,255,255,.11);transform:translateX(3px)}
+.reel-item.on{background:rgba(232,145,45,.16);border-color:var(--cta)}
+.reel-item:focus-visible{outline:3px solid var(--cta);outline-offset:2px}
+.reel-item img{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#1a2160}
+.reel-item .ri-t{display:flex;flex-direction:column;gap:2px;min-width:0}.reel-item b{font:600 15px var(--body)}.reel-item em{font:500 12px var(--body);font-style:normal;color:#AEB4DA;letter-spacing:.3px}
+.reel-item.on em{color:var(--gold)}
+.reel-cta{margin-top:30px;justify-content:center}
+@media (max-width:900px){.reel-grid{grid-template-columns:minmax(0,1fr)}.reel-list{display:flex;overflow-x:auto;max-height:none;gap:10px;padding-bottom:8px;scroll-snap-type:x proximity}.reel-list li{flex:0 0 min(260px,78%);scroll-snap-align:start}.reel-item{flex-direction:column;align-items:flex-start}.reel-item img{width:100%;height:auto;aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){.reel-item,.reel-item:hover{transition:none;transform:none}}

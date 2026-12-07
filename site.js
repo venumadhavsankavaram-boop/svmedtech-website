@@ -136,7 +136,7 @@
 
 /* Film players: poster first, plays with sound only when the visitor clicks. No tracking; the clip name is only added to a demo request if the visitor plays it and then sends the form. */
 (function () {
-  document.querySelectorAll('.film-player').forEach(function (box) {
+  document.querySelectorAll('.film-player:not(.reel-player)').forEach(function (box) {
     var btn = box.querySelector('.play'); if (!btn) return;
     btn.addEventListener('click', function () {
       var v = document.createElement('video');
@@ -200,5 +200,44 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { seen = e.isIntersecting; if (seen && !stopped) run(); else clearTimeout(timer); }); }, { threshold: 0.35 }).observe(box);
     }
+  } catch (e) {}
+})();
+
+/* Watch it work: picking a film swaps the player to that poster; a click on play starts it with sound. */
+(function () {
+  try {
+    var box = document.getElementById('reel'); if (!box) return;
+    var player = document.getElementById('reelPlayer'), items = [].slice.call(box.querySelectorAll('.reel-item'));
+    var tEl = document.getElementById('reelTitle'), dEl = document.getElementById('reelDesc');
+    var play = '<button type="button" class="play" aria-label="Play the film"><span class="disc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="len"></span></button>';
+    function wire() {
+      var btn = player.querySelector('.play'); if (!btn) return;
+      btn.addEventListener('click', function () {
+        var v = document.createElement('video');
+        v.src = player.getAttribute('data-src'); v.poster = player.getAttribute('data-poster');
+        v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-label', player.getAttribute('data-label') || 'SVM EdTech film');
+        var im = player.querySelector('img'); if (im) im.style.display = 'none'; player.replaceChild(v, btn);
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+        window.__svmFrom = player.getAttribute('data-name') || '';
+      });
+    }
+    function pick(k, scroll) {
+      var it = items.filter(function (x) { return x.getAttribute('data-k') === k; })[0]; if (!it) return;
+      items.forEach(function (x) { var on = x === it; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var title = it.getAttribute('data-title');
+      var old = player.querySelector('video'); if (old) { try { old.pause(); } catch (e) {} }
+      player.innerHTML = '<img src="' + it.getAttribute('data-poster') + '" width="1280" height="720" alt="">' + play;
+      player.setAttribute('data-src', it.getAttribute('data-src')); player.setAttribute('data-poster', it.getAttribute('data-poster'));
+      player.setAttribute('data-name', title + ' film'); player.setAttribute('data-label', title + ' film');
+      player.querySelector('.len').textContent = it.getAttribute('data-len');
+      tEl.textContent = title; dEl.textContent = it.getAttribute('data-desc');
+      wire();
+      if (scroll) box.scrollIntoView({ behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth', block: 'start' });
+    }
+    items.forEach(function (it) { it.addEventListener('click', function () { pick(it.getAttribute('data-k'), false); }); });
+    [].forEach.call(document.querySelectorAll('[data-reel]'), function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); pick(a.getAttribute('data-reel'), true); });
+    });
   } catch (e) {}
 })();
