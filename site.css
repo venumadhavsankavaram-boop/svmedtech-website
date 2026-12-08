@@ -529,3 +529,9 @@ html.rv-on .ad-card.rv.in:hover{transform:translateY(-4px)}
 .reel-cta{margin-top:30px;justify-content:center}
 @media (max-width:900px){.reel-grid{grid-template-columns:minmax(0,1fr)}.reel-list{display:flex;overflow-x:auto;max-height:none;gap:10px;padding-bottom:8px;scroll-snap-type:x proximity}.reel-list li{flex:0 0 min(260px,78%);scroll-snap-align:start}.reel-item{flex-direction:column;align-items:flex-start}.reel-item img{width:100%;height:auto;aspect-ratio:16/9}}
 @media (prefers-reduced-motion:reduce){.reel-item,.reel-item:hover{transition:none;transform:none}}
+
+/* Add-ons: a compact film inside each card */
+.ad-card .ad-mini{margin-top:20px;border-radius:12px;box-shadow:0 12px 30px rgba(20,24,43,.20)}
+.ad-card .ad-mini .play .disc{width:56px;height:56px}.ad-card .ad-mini .play .disc svg{width:22px;height:22px;margin-left:3px}
+.ad-card .ad-mini .play .len{left:12px;bottom:10px;font-size:13px}
+.ad-card{display:flex;flex-direction:column}.ad-card ul{margin-bottom:20px}.ad-card .ad-mini{margin-top:auto}
