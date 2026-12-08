@@ -241,3 +241,35 @@
     });
   } catch (e) {}
 })();
+
+/* Add-ons: "More details" toggles the extra points; "Watch film" opens the film in a dialog and plays it with sound. */
+(function () {
+  try {
+    var box = document.getElementById('addons'); if (!box) return;
+    var dlg = document.getElementById('aoDialog'), holder = dlg && dlg.querySelector('.ao-dv'), ttl = document.getElementById('aoDTitle');
+    [].forEach.call(box.querySelectorAll('.ao-det'), function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') === 'true', list = document.getElementById(b.getAttribute('aria-controls'));
+        b.setAttribute('aria-expanded', open ? 'false' : 'true'); if (list) list.hidden = open;
+        b.querySelector('span').textContent = open ? 'More details' : 'Fewer details';
+      });
+    });
+    if (!dlg || typeof dlg.showModal !== 'function') {
+      [].forEach.call(box.querySelectorAll('.ao-film'), function (b) { b.addEventListener('click', function () { window.open(b.getAttribute('data-src'), '_blank', 'noopener'); }); });
+      return;
+    }
+    function stop() { var v = holder.querySelector('video'); if (v) { try { v.pause(); } catch (e) {} } holder.innerHTML = ''; }
+    [].forEach.call(box.querySelectorAll('.ao-film'), function (b) {
+      b.addEventListener('click', function () {
+        ttl.textContent = b.getAttribute('data-title');
+        var v = document.createElement('video');
+        v.src = b.getAttribute('data-src'); v.poster = b.getAttribute('data-poster'); v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('aria-label', b.getAttribute('data-title')); holder.innerHTML = ''; holder.appendChild(v);
+        dlg.showModal(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
+    });
+    dlg.addEventListener('close', stop);
+    dlg.querySelector('.ao-x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  } catch (e) {}
+})();
